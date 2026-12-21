@@ -23,7 +23,10 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-
+          
+      - name: Generate Android files
+        run: flutter create --platforms=android --org com.example .
+        
       - name: Check project
         run: test -f pubspec.yaml
         
