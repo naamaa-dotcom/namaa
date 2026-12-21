@@ -1,3 +1,4 @@
+
 name: Build Namaa APK
 
 on:
@@ -9,6 +10,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Get project
         uses: actions/checkout@v4
@@ -20,22 +22,14 @@ jobs:
           java-version: '17'
 
       - name: Set up Flutter
-  uses: subosito/flutter-action@v2
-  with:
-    flutter-version: '3.24.5'
-    channel: stable
-          
-      - name: Generate Android files
-        run: flutter create --platforms=android --org com.example .
-        
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+
       - name: Check project
         run: test -f pubspec.yaml
-        
-      - name: Inspect project structure
-        run: |
-          echo "Project files:"
-          find . -maxdepth 3 -type f | sort | head -200
-          
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -47,4 +41,3 @@ jobs:
         with:
           name: namaa-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-
