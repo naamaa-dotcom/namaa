@@ -6,9 +6,9 @@ plugins {
 }
 
 android {
-    ndkVersion = "26.1.10909125"
     namespace "com.example.namaa"
     compileSdk flutter.compileSdkVersion
+    ndkVersion "26.1.10909125"
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -16,15 +16,22 @@ android {
     }
 
     kotlinOptions {
-        jvmTarget = '17'
+        jvmTarget = "17"
     }
 
     defaultConfig {
         applicationId "com.example.namaa"
         minSdk 23
         targetSdk flutter.targetSdkVersion
-        versionCode flutter.versionCode
-        versionName flutter.versionName
+        versionCode 2
+        versionName "0.1.1"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+        }
     }
 }
 
